@@ -19,6 +19,17 @@ app.get("/home", (req, res) => {
 
 io.on("connection", (socket) => {
   console.log("Backend is connect with socket");
+  socket.join("anonymous_group");
+  //1.emit means send message
+  //2.on means received message
+  socket.on("sendMsg", (msg) => {
+    console.log("Msg: ", msg);
+    // socket.emit("sendMsgServer", { ...msg, type: "otherMsg" });
+    io.to("anonymous_group").emit("sendMsgServer", {
+      ...msg,
+      type: "otherMsg",
+    });
+  });
 });
 
 httpServer.listen(PORT, () => {
